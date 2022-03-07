@@ -26,7 +26,7 @@ Usage of updater function must be following: `setValue(name, newValue, required)
 
 Here is a basic functional example of custom input.
 
-```
+```jsx
 import React from 'react'
 import { withFormControl } from 'react-standalone-form'
 
@@ -61,7 +61,7 @@ Let's consider an example with custom text input for entering geo coordinates. I
 
 In a place where you define the [theme object](https://github.com/frontcraft/react-standalone-form/wiki/Theming) , which is given as a prop of [FormThemeProvider](https://github.com/frontcraft/react-standalone-form/wiki/Components-API#FormThemeProvider), add a customValidationFunction property, which should be a function that gets two arguments: a `value` - which is a value from an input and a `type` - which is an identifier for a rule that gives possibility to define as many rules as necessary. A content of this function should be a *switch* statement that operates on `type` argument and returns *false* when validation is successful or a `string` with a content of error message when validation is unsuccessful.
 
-```
+```js
 customValidationFunction: (value, type) => {
   switch (type) {
     case 'coordinates':
@@ -82,7 +82,7 @@ customValidationFunction: (value, type) => {
 ### How to use the custom validation rules:
 
 In a place, where you use the `setValue` function in your custom input (please refer to [Creating custom inputs](https://github.com/frontcraft/react-standalone-form/wiki/Advanced-usage#creating-custom-inputs) for more details), put `{ type: 'coordinates' }` as an optional, fourth argument:
-```
+```js
 setValue(name, value, required, { type: 'coordinates' })
 ```
 
@@ -91,7 +91,7 @@ setValue(name, value, required, { type: 'coordinates' })
 By default, **react-standalone-form** uses [react-toastify](https://www.npmjs.com/package/react-toastify) package to display the error messages. You can customize its behavior with a `toastContainerProps` property of a theme. This property can take all options mentioned in **react-toastify** documentation. See [theme object](https://github.com/frontcraft/react-standalone-form/wiki/Theming) for example.
 
 Optionally, you can replace the *react-toastify* with any other notification plugin. Let's say you want to use the [notistack](https://www.npmjs.com/package/notistack) instead. Import it (`import { useSnackbar } from 'notistack'), then set it as a `errorNotificationFunc` property of theme configuration object in a following way:
-```
+```js
 errorNotificationFunc: message => enqueueSnackbar(message, { variant: 'error' }),
 ```
 `errorNotificationFunc` is a function that gets one argument - a content of a message.
