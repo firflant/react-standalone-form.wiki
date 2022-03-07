@@ -3,13 +3,13 @@
 React-standalone-form has its own default theme provided by `FormThemeProvider`. You must wrap your entire app, or at least part where you plan to use forms to let them work. Any parameter in a theme can be overridden by a custom value. Check _Default theme structure_ to see available parameters. To customize your own theme, pass an  object to `theme` prop like on example.
 
 #### Example. Change primary color and input height:
-```
+```jsx
 <FormThemeProvider theme={{ colors: { accent: 'blue' }, sizes: { inputHeight: 30 } }}>
 ```
 
 ### Default theme structure
 
-```
+```js
 {
   sizes: {
     inputHeight: 40,
@@ -83,13 +83,13 @@ There are two components in react-standalone-form where button element is used. 
 
 If you want to use equivalent of following example as a submit button
 
-```
+```jsx
 <MyButton variant='primary' size='large'>Submit</MyButton>
 ```
 
 the code will go like this:
 
-```
+```jsx
 <FormButton
   component={MyButton}
   variant='primary'
@@ -105,13 +105,13 @@ Similar approach is introduced for "Add more" button in `MultiFormInput`, but yo
 
 The equivalent of
 
-```
+```jsx
 <MyButton variant='light' size='small'>Add another job</MyButton>
 ```
 
 will work as this: 
 
-```
+```jsx
 <MultiFormInput
   name='career'
   label='My job experience'
