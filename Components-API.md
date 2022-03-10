@@ -5,7 +5,7 @@
   * [ImageSelect](#ImageSelect)
   * [ImageUpload](#ImageUpload)
   * [Input](#Input)
-  * [Fieldgroup](#Fieldgroup)
+  * [MultiFormInput](#MultiFormInput)
   * [MultiImageUpload](#MultiImageUpload)
   * [MultiSelect](#MultiSelect)
   * [Radio](#Radio)
@@ -19,7 +19,7 @@
   * [FormButton](#FormButton)
   * [FormActions](#FormActions)
   * [FormRow](#FormRow)
-  * [Compound](#Compound)
+  * [Combine](#Combine)
 
 
 ## Form
@@ -27,16 +27,13 @@
 Initiates a form context and stores the whole form state. You must wrap all
 Inputs into a Form to let them work.
 
-| Prop                 | Type       | Description                                             |
-|----------------------|------------|---------------------------------------------------------|
-| fields               | *array*    | Names of all fields prescribed for a form.              |
-| mandatory            | *array*    | Names of fields that should be mandatory.               |
-| allMandatory         | *bool*     | Sets all fields as mandatory.                           |
-| onChange             | *function* | Function to run on each fields change.                  |
-| runOnChangeInitially | *bool*     | Runs onChange function also on initial render.          |
-| onEnterPress         | *function* | Submit function called when pressing enter within input.|
-| component            | *node*     | Replace <form> with another HTML tag or component.      |
-| className            | *string*   | Give form element a class.                              |
+| Prop                 | Type       | Description                                |
+|----------------------|------------|--------------------------------------------|
+| fields               | *array*    | Names of all fields prescribed for a form. |
+| required             | *array*    | Names of fields that should be required.   |
+| allRequired          | *bool*     | Sets all fields as required.               |
+| onChange             | *function* | Function to run on each fields change.     |
+| runOnChangeInitially | *bool*     | Dedicated prop for the MultiFormInput.     |
 
 
 ## Inputs
@@ -53,15 +50,14 @@ These props are available for all inputs.
 | help           | *string*      | Text displayed under a field.                |
 | noBottomGutter | *bool*        | Disables the bottom margin.                  |
 | inlineLabel    | *bool*        | Move label from top to left.                 |
-| disabled       | *bool*        | Turns off the interaction with field.        |
-| className      | *string*      | Give input control wrapper a class.          |
+| disabled       | *bool*        | Makes field unclickable and faded out.       |
 
 
 ### Checkbox
 
 A single checkbox that operates on a boolean value.
 
-[Example](https://codesandbox.io/s/lllynl7kyq)
+[View demo](https://codesandbox.io/s/lllynl7kyq)
 
 | Prop         | Type          | Description                                   |
 |--------------|---------------|-----------------------------------------------|
@@ -75,7 +71,7 @@ A single checkbox that operates on a boolean value.
 
 A list of checkboxes, where user can pick many options.
 
-[Example](https://codesandbox.io/s/lllynl7kyq)
+[View demo](https://codesandbox.io/s/lllynl7kyq)
 
 | Prop         | Type       | Description                                      |
 |--------------|------------|--------------------------------------------------|
@@ -90,7 +86,7 @@ A list of checkboxes, where user can pick many options.
 
 A list of selectable options, where each one is represented by an image and text.
 
-[Example](https://codesandbox.io/s/6216wm1om3)
+[View demo](https://codesandbox.io/s/6216wm1om3)
 
 | Prop         | Type       | Description                                      |
 |--------------|------------|--------------------------------------------------|
@@ -104,7 +100,7 @@ A list of selectable options, where each one is represented by an image and text
 
 Widget for a single image upload. Displays current image as a thumbnail.
 
-[Example](https://codesandbox.io/s/5wrp1q801x)
+[View demo](https://codesandbox.io/s/5wrp1q801x)
 
 | Prop         | Type          | Description                                   |
 |--------------|---------------|-----------------------------------------------|
@@ -119,7 +115,7 @@ A standard input field. Can be one of following types: `text`, `email`,
 `password`, `url`, `tel`, `number`, `search`, `file`, `date`, `datetime-local`,
 `month`, `week`, `time`, `postcode`.
 
-[Example](https://codesandbox.io/s/y7qpq8rj4v)
+[View demo](https://codesandbox.io/s/y7qpq8rj4v)
 
 | Prop         | Type          | Description                                   |
 |--------------|---------------|-----------------------------------------------|
@@ -134,20 +130,19 @@ A standard input field. Can be one of following types: `text`, `email`,
 > Inherits [common input props](#common-input-props).
 
 
-### Fieldgroup
+### MultiFormInput
 
 Makes possible to build a nested form structure. Put form into another form to
 create a multivalue field group.
 
-[Example](https://codesandbox.io/s/438j7x33w9)
+[View demo](https://codesandbox.io/s/438j7x33w9)
 
 | Prop               | Type          | Description                             |
 |--------------------|---------------|-----------------------------------------|
-| fields             | *array*       | Names of inputs in a group.             |
+| form               | *node*        | Another form component.                 |
 | moreLabel          | *string*      | Custom label for *add more* button.     |
-| moreComponent      | *node*        | Replace the default more button.        |
-| moreComponentProps | *object*      | Props for custom more button component. |
-| deleteIcon         | *node*        | Replace the default delete icon.        |
+| moreComponent      | *node*        | Custom component to be used as a button.|
+| moreComponentProps | *object*      | Props for custom component.             |
 
 > Inherits [common input props](#common-input-props).
 
@@ -156,7 +151,7 @@ create a multivalue field group.
 
 Allows to upload whole gallery of images.
 
-[Example](https://codesandbox.io/s/multiimageupload-so6kt)
+[View demo](https://codesandbox.io/s/multiimageupload-so6kt)
 
 | Prop               | Type          | Description                             |
 |--------------------|---------------|-----------------------------------------|
@@ -169,7 +164,7 @@ Allows to upload whole gallery of images.
 
 A multiple select dropdown.
 
-[Example](https://codesandbox.io/s/2pmvv14nqp)
+[View demo](https://codesandbox.io/s/2pmvv14nqp)
 
 | Prop         | Type          | Description                                   |
 |--------------|---------------|-----------------------------------------------|
@@ -186,7 +181,7 @@ A multiple select dropdown.
 
 A list of options, where user can pick only one.
 
-[Example](https://codesandbox.io/s/jl21lkvl53)
+[View demo](https://codesandbox.io/s/jl21lkvl53)
 
 | Prop         | Type       | Description                                      |
 |--------------|------------|--------------------------------------------------|
@@ -214,7 +209,7 @@ A select dropdown, where user can pick only one option.
 
 A range input where user chooses a value by moving a dot on a trail.
 
-[Example](https://codesandbox.io/s/o764r3mxxy)
+[View demo](https://codesandbox.io/s/o764r3mxxy)
 
 | Prop         | Type       | Description                                      |
 |--------------|------------|--------------------------------------------------|
@@ -231,7 +226,7 @@ A range input where user chooses a value by moving a dot on a trail.
 A single switcher that can be a visual alternative for checkbox. Operates on a
 boolean value.
 
-[Example](https://codesandbox.io/s/9oml9y962w)
+[View demo](https://codesandbox.io/s/9oml9y962w)
 
 | Prop         | Type          | Description                                   |
 |--------------|---------------|-----------------------------------------------|
@@ -245,7 +240,7 @@ boolean value.
 
 A list of switches, where user can pick many options.
 
-[Example](https://codesandbox.io/s/9oml9y962w)
+[View demo](https://codesandbox.io/s/9oml9y962w)
 
 | Prop         | Type          | Description                                   |
 |--------------|---------------|-----------------------------------------------|
@@ -259,7 +254,7 @@ A list of switches, where user can pick many options.
 
 Multiple rows input for entering longer paragraphs of text.
 
-[Example](https://codesandbox.io/s/rw5lm3nz5m)
+[View demo](https://codesandbox.io/s/rw5lm3nz5m)
 
 | Prop         | Type          | Description                                   |
 |--------------|---------------|-----------------------------------------------|
@@ -291,7 +286,7 @@ See [Theming section](https://github.com/frontcraft/react-standalone-form/wiki/T
 
 A button to submit current form state.
 
-[Example](https://codesandbox.io/s/0x2p6zm37w)
+[View demo](https://codesandbox.io/s/0x2p6zm37w)
 
 | Prop                 | Type          | Description                                         |
 |----------------------|---------------|-----------------------------------------------------|
@@ -322,7 +317,7 @@ of better RWD experience, it keeps a column layout for mobile devices.
 | className      | *string*    | Allows to set additional classes.             |
 
 
-### Compound
+### Combine
 
 Combines multiple inputs and eg. button into a condensed composition. A good
-example of usage is a subscribe box or a search input.
+example of usage is subscribtion box.
