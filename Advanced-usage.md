@@ -5,11 +5,6 @@ It is highly recommended to add _loading_ prop to a submit button. It blocks use
 To see a correct implementation of API call, check out this [registration form example](https://codesandbox.io/s/w27zrp9py8).
 
 
-## Uploading files to Amazon S3.
-
-How to deal with image inputs when using the most popular cloud storage service. Coming soon.
-
-
 ## Creating custom inputs
 
 To create custom widget, compatible with all react-standalone-form feature, use `withFormControl` Higher Order Component. It will wrap your input into neighbor elements, like label, help text and wrapping div responsible for paddings, positioning etc. This HOC also provides various _props_, where following ones are crucial to let input work seamlessly with a react-standalone-form, but you are free to add as lot as you want:
