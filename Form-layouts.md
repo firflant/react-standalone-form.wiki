@@ -6,11 +6,11 @@ By default, field label is displayed above the field. You can move it to left by
 
 ### Fields in one row
 
-To combine multiple fields into one row, put them into `<FormRow>` component. Wrapped fields will be displayed next to another with a proper gap between. On smaller screens they will keep the default column behavior.
+To combine multiple fields into one row, put them into `<Row>` component. Wrapped fields will be displayed next to another with a proper gap between. On smaller screens they will keep the default column behavior.
 
 ### Inputs in _Subscribe box_ style.
 
-To combine elements into one row, where all elements should be the same height, not include any spacing and not have a border radius in between, put them into `<Combine>` component. The common use case of this component is a combination of email input with _Subscribe_ button of a subscribtion form.
+To combine elements into one row, where all elements should be the same height, not include any spacing and not have a border radius in between, put them into `<Compound>` component. The common use case of this component is a combination of email input with _Subscribe_ button of a subscribtion form.
 
 ### Form action buttons group
 
