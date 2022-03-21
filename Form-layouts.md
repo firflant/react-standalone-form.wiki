@@ -10,7 +10,7 @@ To combine multiple fields into one row, put them into `<Row>` component. Wrappe
 
 ### Inputs in _Subscribe box_ style.
 
-To combine elements into one row, where all elements should be the same height, not include any spacing and not have a border radius in between, put them into `<Compound>` component. The common use case of this component is a combination of email input with _Subscribe_ button of a subscribtion form.
+To combine elements into one row, where all elements should be the same height, not include any spacing and not have a border radius in between, put them into `<Combine>` component. The common use case of this component is a combination of email input with _Subscribe_ button of a subscribtion form.
 
 ### Form action buttons group
 
